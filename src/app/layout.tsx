@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Heebo } from "next/font/google";
 import AccessibilityWidget from "@/components/ui/AccessibilityWidget";
 import AuthProvider from "@/components/auth/AuthProvider";
+import { SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 const heebo = Heebo({
@@ -10,8 +11,6 @@ const heebo = Heebo({
   display: "swap",
 });
 
-const siteUrl = "https://floor-dana.com";
-
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -19,7 +18,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "FLOOR D.a.N.A | ייעוץ והדרכות אירוח למסעדות",
     template: "%s | FLOOR D.a.N.A",
@@ -41,7 +40,7 @@ export const metadata: Metadata = {
     "שיפור שירות",
     "הגדלת מכירות במסעדות",
   ],
-  authors: [{ name: "דנה שמרוני", url: siteUrl }],
+  authors: [{ name: "דנה שמרוני", url: SITE_URL }],
   creator: "FLOOR D.a.N.A",
   publisher: "FLOOR D.a.N.A",
   formatDetection: {
@@ -51,7 +50,6 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "he_IL",
-    url: siteUrl,
     siteName: "FLOOR D.a.N.A",
     title: "FLOOR D.a.N.A | ייעוץ והדרכות אירוח למסעדות",
     description:

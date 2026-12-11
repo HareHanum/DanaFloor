@@ -24,11 +24,11 @@ A brand site plus a courses platform. The owner calls it an "upgraded brand site
 | `/services/training` and 11 training pages: `service`, `sales`, `management`, `roles`, `bar`, `coffee`, `hospitality`, `hostess`, `menu`, `shift-managers`, `wine` | `src/app/services/training/` |
 | `/floor-guide`: lead-capture form that e-mails a PDF guide | `src/app/floor-guide/page.tsx`, `public/guides/` |
 | `/privacy`, `/terms`, `/refund`, `/unsubscribe` | `src/app/privacy/`, `terms/`, `refund/`, `unsubscribe/` |
-| 404, loading, sitemap, OG and Twitter images, `robots.txt`, `manifest.json` | `src/app/not-found.tsx`, `loading.tsx`, `sitemap.ts`, `opengraph-image.tsx`, `twitter-image.tsx`, `public/robots.txt`, `public/manifest.json` |
+| 404, loading, sitemap, OG and Twitter images, `robots.txt`, `manifest.json` and icons | `src/app/not-found.tsx`, `loading.tsx`, `sitemap.ts`, `opengraph-image.tsx`, `twitter-image.tsx`, `robots.ts`, `public/manifest.json`, `public/icon-192.png`, `icon-512.png`, `apple-touch-icon.png` |
 
 Shared pieces: Header and Footer (`src/components/layout/`), page sections and the service page layout (`src/components/sections/`), the accessibility widget and service navigation (`src/components/ui/`).
 
-`src/app/sitemap.ts` lists 13 pages: home, about, contact, the services pages, four of the 11 training pages (`service`, `sales`, `management`, `roles`) and `/floor-guide`. It leaves out the other seven training pages, `/catalog`, `/catalog/[slug]`, `/refund`, `/privacy` and `/terms`.
+SEO (`src/lib/seo.ts`): every public page gets its own title, description, canonical URL and Open Graph/Twitter preview through `pageMetadata()`. Each page under `/services` has a metadata-only `layout.tsx` next to its `page.tsx` (the pages are client components and cannot export metadata). Login, account, course player and admin pages are `noindex` (route-group layouts), `/admin` and `/api` also send `X-Robots-Tag: noindex`, and `robots.ts` disallows `/admin` and `/api/`. The home page carries Organization/Person/WebSite structured data; published course pages carry Course structured data. `src/app/sitemap.ts` lists all public pages (home, services and all 11 training pages, catalog, about, contact, floor guide, legal pages) plus every published course, rebuilt hourly.
 
 ### Courses platform
 
@@ -125,6 +125,8 @@ Production data to fix by hand: the course "muster floor" has the slug `https://
 
 2026-11-17 (branch `claude/builder-durations`, merged to `master` the same day on the owner's approval): the course builder shows each lesson's length in its row and the total length of each module in the module header (`src/components/admin/ModuleManager.tsx`; `formatDuration` moved to `src/lib/utils.ts`). Lengths come from `lessons.duration_seconds`, which the Mux webhook fills; lessons without it add nothing to the total. Checked with `npx tsc --noEmit` and ESLint (the two ESLint errors in `AttachmentManager.tsx` were there before). `npm run build` could not run in the work environment (Google Fonts unreachable), and the screen was not viewed in a browser before the merge.
 
+2026-12-11 (branch `claude/project-thread-fzh2gk`, PR open, not merged): technical SEO pass. Before it, all 15 pages under `/services/*` shared the title "שירותים" and one description; no page had a canonical URL; every page's `og:url` pointed at the home page; the sitemap missed 7 training pages and the catalogue; there was no structured data; login/account/admin pages were indexable; `manifest.json` and the root metadata linked icons that did not exist. All fixed (see SEO above). Checked: `npx tsc --noEmit`, ESLint on the touched files, `npm run build` (passes, with dummy Supabase env), and the rendered `<head>` of home, services, training, catalog, login and admin pages on `next start`. Page bodies were not changed. Not checked: the live site (not reachable from the work environment), and whether `www.floor-dana.com` redirects to `floor-dana.com` in Vercel.
+
 Not known from the code: see Open questions.
 
 Repository oddities noticed: three empty files at the repository root named `dana-floor-app@0.1.0`, `next` and `npm` (likely created by a mistyped shell command such as `npm run ... > next`). They are tracked in git and do nothing. Left in place.
@@ -139,7 +141,7 @@ For the owner to answer; none are guessed here.
 4. Which environment variables are set in Vercel, and is Upstash configured? Without it the rate limiter uses an in-memory fallback (`src/lib/security/rate-limit.ts`).
 5. Is Vercel connected to `master` for production, and are preview deployments used?
 6. What is planned next: more courses, subscriptions, more admin features, changes to the brand pages?
-7. Should `/catalog` and its course pages be added to the sitemap, and the legal pages too?
+7. ~~Should `/catalog` and its course pages be added to the sitemap, and the legal pages too?~~ Added on 2026-12-11 (SEO branch), legal pages at low priority.
 8. Should the three empty root files be removed?
 9. Are the refund, terms and privacy pages current for selling courses (they have not been reviewed here)?
 
@@ -148,3 +150,4 @@ For the owner to answer; none are guessed here.
 - 2026-11-16: created this file from a reading of the code (routes, `src/lib`, migrations, `package.json`, `next.config.ts`). Updated `README.md` and `CLAUDE.md` to match. No code changed.
 - 2026-11-17: found the cause of the 404 on the builder's "חווית למידה" link (a URL saved as a course slug; looked at production in the owner's browser, read only). Added slug sanitising and a warning in `CourseForm`. Added video stills with click-to-play in the course builder. Not merged, not deployed.
 - 2026-11-17: added lesson lengths and per-module total length to the course builder. Merged to `master` on the owner's approval (production release through Vercel).
+- 2026-12-11: technical SEO audit and fixes (per-page titles and descriptions, canonical URLs, social previews, sitemap, robots, noindex on private pages, structured data, missing icons). PR open, not merged.

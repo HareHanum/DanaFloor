@@ -1,6 +1,11 @@
+import type { Metadata } from "next";
+import { noIndex } from "@/lib/seo";
 import Link from "next/link";
 
 export const dynamic = "force-dynamic";
+
+// Login, account, course player and admin pages stay out of search results.
+export const metadata: Metadata = { robots: noIndex };
 
 export default function AuthLayout({
   children,
