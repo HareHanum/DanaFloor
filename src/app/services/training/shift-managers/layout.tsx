@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: 'הדרכת אחמ"שים ומנהלי משמרת',
   description:
-    "כלים לניהול משמרת בזמן אמת, קבלת החלטות תחת לחץ והובלת צוות בצורה ברורה ובטוחה.",
+    'הדרכת אחמ"שים ומנהלי משמרת במסעדות ובתי קפה: ניהול קצב המשמרת, קבלת החלטות תחת לחץ, הובלת צוות ופתרון תקלות בזמן אמת.',
   path: "/services/training/shift-managers",
 });
 

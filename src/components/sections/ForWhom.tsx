@@ -27,6 +27,7 @@ const businessTypes = [
     description:
       "בניית חוויית שירות ייחודית, הגדלת מכירות וניהול משמרות יעיל.",
     examples: ["בתי קפה עצמאיים", "רשתות קפה", "בתי קפה בוטיק"],
+    href: "/services/cafes",
   },
   {
     icon: Hotel,
@@ -34,6 +35,7 @@ const businessTypes = [
     description:
       "הדרכת צוותי לובי, מסעדה ובר. שיפור חוויית האורח מהכניסה ועד היציאה.",
     examples: ["מלונות בוטיק", "מלונות נופש", "מלונות עסקים"],
+    href: "/services/hotels",
   },
   {
     icon: Warehouse,
@@ -112,6 +114,14 @@ export default function ForWhom() {
                   </span>
                 ))}
               </div>
+              {business.href && (
+                <Link
+                  href={business.href}
+                  className="inline-block mt-4 text-lg font-medium text-[var(--accent)] hover:underline"
+                >
+                  {`עוד על העבודה עם ${business.title}`}
+                </Link>
+              )}
             </motion.div>
           ))}
         </div>

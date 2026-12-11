@@ -7,6 +7,8 @@ import Link from "next/link";
 import {
   Search,
   Building2,
+  Coffee,
+  Hotel,
   ArrowLeft,
 } from "lucide-react";
 
@@ -26,6 +28,22 @@ const services = [
       "ליווי מסעדות חדשות מההקמה ועד הפתיחה. בניית צוות, נהלים, ספר מסעדה וסטנדרט שירות.",
     href: "/services/establishment",
     features: ["ספר מסעדה", "הדרכות פתיחה", "ליווי צמוד"],
+  },
+  {
+    icon: Coffee,
+    title: "בתי קפה",
+    description:
+      "ייעוץ והדרכת צוות לבתי קפה: שירות מהיר ואחיד בעומס, קפה מדויק בכל כוס ומכירה טבעית.",
+    href: "/services/cafes",
+    features: ["שירות בעומס", "הדרכת קפה", "ניהול משמרות"],
+  },
+  {
+    icon: Hotel,
+    title: "מלונות",
+    description:
+      "הדרכת שירות לצוותי לובי, מסעדה ובר, ושפת אירוח אחת לכל המחלקות.",
+    href: "/services/hotels",
+    features: ["צוותי לובי ומסעדה", "תיאום בין מחלקות", "שפת אירוח אחידה"],
   },
 ];
 

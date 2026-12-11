@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Phone, Mail, Instagram } from "lucide-react";
+import { publishedArticles } from "@/lib/articles";
 
 const footerLinks = {
   company: [
@@ -7,6 +8,8 @@ const footerLinks = {
     { href: "/services", label: "שירותים" },
     { href: "/services/training", label: "הדרכות" },
     { href: "/catalog", label: "קורסים דיגיטליים" },
+    // Shown once the first article is published.
+    ...(publishedArticles().length > 0 ? [{ href: "/articles", label: "מאמרים" }] : []),
     { href: "/contact", label: "צור קשר" },
   ],
 };

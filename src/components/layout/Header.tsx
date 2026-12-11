@@ -9,13 +9,15 @@ import {
   Menu, X, ChevronDown, Search, Building2, TrendingUp,
   HandHelping, BadgeDollarSign, UtensilsCrossed, Wine,
   Heart, DoorOpen, Beer, ShieldCheck, Coffee, Users,
-  GraduationCap, User, LogOut,
+  GraduationCap, User, LogOut, Hotel,
 } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
 
 const serviceItems = [
   { href: "/services/consulting", label: "ייעוץ למסעדות", icon: Search },
   { href: "/services/establishment", label: "הקמה וליווי", icon: Building2 },
+  { href: "/services/cafes", label: "בתי קפה", icon: Coffee },
+  { href: "/services/hotels", label: "מלונות", icon: Hotel },
 ];
 
 const trainingItems = [

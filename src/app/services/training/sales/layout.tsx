@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "הדרכת מכירה",
+  title: "הדרכת מכירות למלצרים",
   description:
-    "הדרכה שמלמדת את הצוות למכור בצורה אלגנטית, טבעית ולא דוחפת – כחלק בלתי נפרד מהשירות.",
+    "הדרכת מכירות למלצרים: אפסייל טבעי ולא דוחף, משפטי מכירה לפי סוגי אורחים והגדלת החשבון הממוצע, כחלק מהשירות. תרגול במשמרת אמיתית.",
   path: "/services/training/sales",
 });
 
