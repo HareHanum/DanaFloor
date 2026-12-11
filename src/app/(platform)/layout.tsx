@@ -1,8 +1,13 @@
+import type { Metadata } from "next";
+import { noIndex } from "@/lib/seo";
 import { createClient } from "@/lib/supabase/server";
 import PlatformHeader from "@/components/course/PlatformHeader";
 import GuestLessonHeader from "@/components/course/GuestLessonHeader";
 
 export const dynamic = "force-dynamic";
+
+// Login, account, course player and admin pages stay out of search results.
+export const metadata: Metadata = { robots: noIndex };
 
 export default async function PlatformLayout({
   children,

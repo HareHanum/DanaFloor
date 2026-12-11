@@ -1,8 +1,13 @@
+import type { Metadata } from "next";
+import { noIndex } from "@/lib/seo";
 import AdminSidebar from "@/components/admin/AdminSidebar";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
+
+// Login, account, course player and admin pages stay out of search results.
+export const metadata: Metadata = { robots: noIndex };
 
 // Defense-in-depth: middleware already gates admin routes, but we re-check
 // here so admin pages stay locked even if middleware ever has an edge case

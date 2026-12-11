@@ -8,6 +8,7 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, Clock, Award } from "lucide-react";
 import type { Metadata } from "next";
 import { decodeSlug } from "@/lib/utils";
+import { jsonLdString, noIndex, pageMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
 import type { Module, Lesson } from "@/types/database";
 import PurchaseButton from "@/components/payment/PurchaseButton";
 import PreviewBadge from "@/components/course/PreviewBadge";
@@ -36,15 +37,66 @@ export async function generateMetadata({
   // admin previewing a draft gets the real title while customers get nothing.
   const { data: course } = await supabase
     .from("courses")
-    .select("title, short_description")
+    .select("title, slug, short_description, thumbnail_url, status")
     .eq("slug", slug)
     .single();
 
-  if (!course) return { title: "קורס לא נמצא" };
+  if (!course) return { title: "קורס לא נמצא", robots: noIndex };
 
-  return {
+  const meta = pageMetadata({
     title: course.title,
-    description: course.short_description ?? undefined,
+    description: course.short_description ?? course.title,
+    path: `/catalog/${encodeURIComponent(course.slug)}`,
+    image: course.thumbnail_url ?? undefined,
+  });
+  // Drafts are visible to admins only; keep them out of search results.
+  return course.status === "published" ? meta : { ...meta, robots: noIndex };
+}
+
+function courseJsonLd(course: {
+  title: string;
+  slug: string;
+  short_description: string | null;
+  description: string | null;
+  thumbnail_url: string | null;
+  price_ils: number;
+  subscription_price_ils: number | null;
+  payment_type: "one_time" | "subscription";
+}) {
+  const url = `${SITE_URL}/catalog/${encodeURIComponent(course.slug)}`;
+  // Prices are stored in agorot.
+  const price =
+    course.payment_type === "subscription" && course.subscription_price_ils
+      ? course.subscription_price_ils
+      : course.price_ils;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    name: course.title,
+    description:
+      course.short_description ?? course.description?.slice(0, 300) ?? course.title,
+    url,
+    inLanguage: "he",
+    ...(course.thumbnail_url && { image: course.thumbnail_url }),
+    provider: {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      sameAs: SITE_URL,
+    },
+    offers: {
+      "@type": "Offer",
+      category: price > 0 ? (course.payment_type === "subscription" ? "Subscription" : "Paid") : "Free",
+      price: (price / 100).toFixed(2),
+      priceCurrency: "ILS",
+      url,
+      availability: "https://schema.org/InStock",
+    },
+    hasCourseInstance: {
+      "@type": "CourseInstance",
+      courseMode: "Online",
+      inLanguage: "he",
+    },
   };
 }
 
@@ -188,6 +240,12 @@ export default async function CourseSalesPage({
 
   return (
     <>
+      {course.status === "published" && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLdString(courseJsonLd(course)) }}
+        />
+      )}
       {course.status !== "published" && (
         <PreviewBadge courseId={course.id} raised={!isEnrolled} />
       )}

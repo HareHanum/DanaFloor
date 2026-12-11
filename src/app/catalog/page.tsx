@@ -3,12 +3,14 @@ import { Header, Footer } from "@/components/layout";
 import CourseCard from "@/components/course/CourseCard";
 import { GraduationCap } from "lucide-react";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "קורסים דיגיטליים",
   description:
-    "קורסים דיגיטליים בנושאי שירות, מכירות ואירוח מבית FLOOR D.a.N.A",
-};
+    "קורסים דיגיטליים בנושאי שירות, מכירות ואירוח מבית FLOOR D.a.N.A. למדו בקצב שלכם את כל מה שצריך לדעת על שירות, מכירות ואירוח מצוין בעולם המסעדנות.",
+  path: "/catalog",
+});
 
 export const dynamic = "force-dynamic";
 
