@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/types/database";
 import { SITE_URL } from "@/lib/seo";
+import { publishedArticles } from "@/lib/articles";
 
 // Rebuilt at most once an hour, so new published courses show up without a deploy.
 export const revalidate = 3600;
@@ -30,6 +31,8 @@ const STATIC_PAGES: { path: string; priority: number }[] = [
   { path: "/services/consulting", priority: 0.8 },
   { path: "/services/establishment", priority: 0.8 },
   { path: "/services/results", priority: 0.8 },
+  { path: "/services/cafes", priority: 0.8 },
+  { path: "/services/hotels", priority: 0.8 },
   { path: "/catalog", priority: 0.8 },
   { path: "/about", priority: 0.8 },
   { path: "/contact", priority: 0.8 },
@@ -69,5 +72,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url: path === "/" ? SITE_URL : `${SITE_URL}${path}`,
     priority,
   }));
-  return [...pages, ...(await publishedCourses())];
+  // The article list is listed only once there is a published article to show.
+  const published = publishedArticles();
+  const articles: MetadataRoute.Sitemap =
+    published.length === 0
+      ? []
+      : [
+          { url: `${SITE_URL}/articles`, priority: 0.7 },
+          ...published.map((a) => ({
+            url: `${SITE_URL}/articles/${a.slug}`,
+            lastModified: new Date(a.date),
+            priority: 0.7,
+          })),
+        ];
+  return [...pages, ...articles, ...(await publishedCourses())];
 }

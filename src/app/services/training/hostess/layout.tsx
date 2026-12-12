@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "הדרכת מארחות",
+  title: "הדרכת מארחות למסעדות",
   description:
-    "חיזוק עמדת הקבלה כנקודת מפתח בחוויית האורח ובניהול הזרימה במסעדה.",
+    "הדרכת מארחות למסעדות: ניהול הושבות לפי קצב הסרוויס, קבלת אורחים, ניהול זמני המתנה ועבודה עם מערכות הזמנות, בתיאום עם הפלור והמטבח.",
   path: "/services/training/hostess",
 });
 

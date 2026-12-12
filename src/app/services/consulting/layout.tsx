@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "ייעוץ וליווי ניהולי",
+  title: "ייעוץ למסעדות ובתי קפה",
   description:
-    "אבחון, ייעוץ ושיפור ביצועים למסעדות קיימות. כדי שמסעדה תצליח, האוכל הוא רק חצי מהסיפור. החצי השני הוא הקצב, השירות והניהול.",
+    "ייעוץ למסעדות ובתי קפה מהשטח: יום אבחון בזמן שירות, דוח עם המלצות מעשיות, ספר נהלים וכלים לניהול משמרת, לשיפור השירות והמכירה.",
   path: "/services/consulting",
 });
 

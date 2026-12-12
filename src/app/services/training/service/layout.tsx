@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "הדרכת שירות",
+  title: "הדרכת שירות למלצרים וצוותי מסעדות",
   description:
-    "הדרכה מקיפה שמבנה שפת שירות אחידה וברורה לצוות, החל מהמפגש הראשון עם האורח ועד שלב סיום החוויה.",
+    "הדרכת שירות למלצרים בשטח: שפת שירות אחידה לצוות, מקבלת האורח ועד סיום הביקור. סימולציות, תרגול במשמרת אמיתית ופידבק בזמן אמת.",
   path: "/services/training/service",
 });
 
