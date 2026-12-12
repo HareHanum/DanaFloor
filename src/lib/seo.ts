@@ -125,3 +125,50 @@ export function organizationJsonLd() {
 export function jsonLdString(data: unknown): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
+
+interface ServiceJsonLdInput {
+  /** The service name, as in the page title. */
+  name: string;
+  description: string;
+  /** Path of the service page, starting with "/". */
+  path: string;
+  /** Questions and answers shown on the page, word for word. */
+  faqs?: { question: string; answer: string }[];
+}
+
+/**
+ * A service page as structured data: the service, offered by the
+ * organization on the home page, and the page's questions and answers.
+ * Search engines and AI search tools read these to match the page to
+ * questions such as "who can train my waiters".
+ */
+export function serviceJsonLd({ name, description, path, faqs }: ServiceJsonLdInput) {
+  const url = `${SITE_URL}${path}`;
+  const graph: Record<string, unknown>[] = [
+    {
+      "@type": "Service",
+      "@id": `${url}#service`,
+      name,
+      description,
+      url,
+      serviceType: name,
+      provider: { "@id": `${SITE_URL}/#organization` },
+      areaServed: { "@type": "Country", name: "Israel" },
+      inLanguage: "he-IL",
+    },
+  ];
+  if (faqs && faqs.length > 0) {
+    graph.push({
+      "@type": "FAQPage",
+      "@id": `${url}#faq`,
+      url,
+      inLanguage: "he-IL",
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+      })),
+    });
+  }
+  return { "@context": "https://schema.org", "@graph": graph };
+}
