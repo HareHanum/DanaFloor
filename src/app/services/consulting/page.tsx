@@ -1,6 +1,7 @@
 "use client";
 
 import ServicePageLayout from "@/components/sections/ServicePageLayout";
+import CaseStory from "@/components/sections/CaseStory";
 import { Search } from "lucide-react";
 
 export default function ConsultingPage() {
@@ -79,7 +80,7 @@ export default function ConsultingPage() {
         },
         {
           question: "האם זה תהליך ארוך?",
-          answer: "זה תלוי בצורך של המקום. יש עסקים שזקוקים להתערבות ממוקדת וקצרה, ויש כאלה שמעדיפים ליווי עמוק יותר לאורך זמן. אין חבילות קבועות, הכול נבנה לפי מה שנכון למקום.",
+          answer: "זה תלוי בצורך של המקום. יש עסקים שזקוקים להתערבות ממוקדת וקצרה, ויש כאלה שמעדיפים ליווי עמוק יותר לאורך זמן. ליווי נמשך לרוב בין חודש לשלושה חודשים. אין חבילות קבועות, הכול נבנה לפי מה שנכון למקום.",
         },
         {
           question: "מה אם הצוות מתנגד לשינויים?",
@@ -92,6 +93,18 @@ export default function ConsultingPage() {
       ]}
       ctaTitle="אם יש עומס, חוסר שקט או תחושה שמשהו לא יושב במקום –"
       ctaDescription="זה סימן לעצור רגע ולעבוד חכם."
-    />
+    >
+      <CaseStory
+        title="מסעדה שהמחזור החודשי שלה גדל פי שלושה"
+        before="קיבלתי מקום שעבד קשה, אבל המחזור החודשי שלו היה נמוך מאוד."
+        actions={[
+          "כמה הדרכות רצופות לצוות, אחת אחרי השנייה",
+          "ליווי בסרוויסים עצמם, יחד עם המנהלת ומנהלי המשמרות",
+          "בניית שגרות עבודה נכונות לכל משמרת",
+          "עבודה עם הצוות על דרך עבודה יעילה יותר בפלור",
+        ]}
+        result="המחזור החודשי של המקום גדל פי שלושה."
+      />
+    </ServicePageLayout>
   );
 }

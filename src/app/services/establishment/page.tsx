@@ -1,6 +1,7 @@
 "use client";
 
 import ServicePageLayout from "@/components/sections/ServicePageLayout";
+import CaseStory from "@/components/sections/CaseStory";
 import { Building2 } from "lucide-react";
 
 export default function EstablishmentPage() {
@@ -71,6 +72,19 @@ export default function EstablishmentPage() {
       ]}
       ctaTitle="מקימים עסק חדש?"
       ctaDescription="בואו נבנה יחד תשתית מקצועית שתחזיק לאורך שנים."
-    />
+    >
+      <CaseStory
+        title="מסעדה חדשה, מהקונספט ועד שהיא עובדת לבד"
+        before="ליוויתי הקמה של מסעדה חדשה ממש מהשלב הראשון: ה'אני מאמין' שלהם, מה הם רוצים להיות, עוד לפני שהיה צוות."
+        actions={[
+          "תוכנית עבודה מסודרת, עם תאריכים לכל המשימות שצריך לסיים לפני ההרצה",
+          "אפיון סוג האנשים שהם רוצים לעבוד איתם, כדי שהעסק יעבוד בשבילם",
+          "ספר מסעדה עם כל הנהלים, כדי לעבוד נכון כבר מההתחלה",
+          "הדרכות לצוות בשירות, מכירה, אלכוהול ועוד",
+          "ליווי פיזי בימי ההרצה, כדי שהתיאוריה תהפוך לעבודה בפועל",
+        ]}
+        result="היום הם עובדים לבד: לכל מנהל יש הגדרת תפקיד ברורה, המחזורים יפים מאוד, והעסק קל לתפעול."
+      />
+    </ServicePageLayout>
   );
 }
