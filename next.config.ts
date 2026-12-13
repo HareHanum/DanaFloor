@@ -67,6 +67,13 @@ const nextConfig: NextConfig = {
       })),
       // The war-management guide was retired and replaced by the floor-signals
       // guide. Keep old links (emails, social posts) landing somewhere useful.
+      // The management training page was merged into the shift-managers page
+      // (both aimed at the same searches; Google had left it out of the index).
+      {
+        source: "/services/training/management",
+        destination: "/services/training/shift-managers",
+        permanent: true,
+      },
       {
         source: "/war-guide",
         destination: "/floor-guide",
