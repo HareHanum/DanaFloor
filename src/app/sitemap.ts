@@ -10,7 +10,6 @@ export const revalidate = 3600;
 const TRAINING_PAGES = [
   "service",
   "sales",
-  "management",
   "roles",
   "shift-managers",
   "hospitality",

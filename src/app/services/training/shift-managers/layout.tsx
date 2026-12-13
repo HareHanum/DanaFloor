@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import { jsonLdString, pageMetadata, serviceJsonLd } from "@/lib/seo";
+import {
+  SHIFT_MANAGERS_DESCRIPTION,
+  SHIFT_MANAGERS_FAQS,
+  SHIFT_MANAGERS_TITLE,
+} from "./content";
+
+const PATH = "/services/training/shift-managers";
 
 export const metadata: Metadata = pageMetadata({
-  title: 'הדרכת אחמ"שים ומנהלי משמרת',
-  description:
-    'הדרכת אחמ"שים ומנהלי משמרת במסעדות ובתי קפה: ניהול קצב המשמרת, קבלת החלטות תחת לחץ, הובלת צוות ופתרון תקלות בזמן אמת.',
-  path: "/services/training/shift-managers",
+  title: SHIFT_MANAGERS_TITLE,
+  description: SHIFT_MANAGERS_DESCRIPTION,
+  path: PATH,
 });
 
 export default function ServicesTrainingShiftManagersLayout({
@@ -13,5 +19,19 @@ export default function ServicesTrainingShiftManagersLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  const jsonLd = serviceJsonLd({
+    name: SHIFT_MANAGERS_TITLE,
+    description: SHIFT_MANAGERS_DESCRIPTION,
+    path: PATH,
+    faqs: SHIFT_MANAGERS_FAQS,
+  });
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }}
+      />
+      {children}
+    </>
+  );
 }
