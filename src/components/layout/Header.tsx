@@ -35,6 +35,7 @@ const trainingItems = [
 const navItems = [
   { href: "/", label: "בית" },
   { href: "/about", label: "אודות" },
+  { href: "/articles", label: "מאמרים" },
   { href: "/floor-guide", label: "מדריך חינם" },
   { href: "/contact", label: "צור קשר" },
 ];
@@ -119,7 +120,7 @@ export default function Header() {
           </Link>
 
           {/* Desktop Navigation */}
-          <ul className="hidden lg:flex items-center gap-8">
+          <ul className="hidden lg:flex items-center gap-4 xl:gap-8 whitespace-nowrap">
             {/* Home */}
             <li>
               <Link
