@@ -164,3 +164,4 @@ For the owner to answer; none are guessed here.
 - 2026-12-12: both articles published on the owner's approval (status "published"); /articles is now indexed, linked from the footer and in the sitemap.
 - 2026-12-12: SEO phase 1 (training and consulting pages for business owners, booking buttons, FAQ structured data for Google and ChatGPT). Search Console verified and sitemap submitted; baseline taken; merged to `master` on 2026-12-13 on the owner's approval (production release through Vercel). Monthly ChatGPT mention check scheduled (3rd of each month).
 - 2026-12-13: SEO phase 2 (establishment page; management page merged into the shift-managers page). PR 8, merged on the owner's approval (production release through Vercel).
+- 2026-12-13: "מאמרים" added to the main menu (desktop and phone); desktop menu spacing tightened at 1024-1279px so items do not wrap. PR 9, merged on the owner's approval (production release through Vercel).
