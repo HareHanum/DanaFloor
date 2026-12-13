@@ -6,6 +6,7 @@ import { useRef, useState, ReactNode } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Check, ChevronDown, LucideIcon } from "lucide-react";
 import ServiceNav from "@/components/ui/ServiceNav";
+import BookCall from "@/components/ui/BookCall";
 
 interface ServicePageLayoutProps {
   // Hero section
@@ -47,6 +48,11 @@ interface ServicePageLayoutProps {
 
   // Optional: Additional content
   children?: ReactNode;
+  /**
+   * Shows the ways to book a call (form, WhatsApp, phone) in the hero and the
+   * closing call to action. `service` preselects the contact form's field.
+   */
+  booking?: { service: string; whatsappText: string };
 }
 
 export default function ServicePageLayout({
@@ -69,6 +75,7 @@ export default function ServicePageLayout({
   ctaDescription = "בואו נדבר ונבין יחד מה הדרך הנכונה לעסק שלכם.",
   navMode = "services",
   children,
+  booking,
 }: ServicePageLayoutProps) {
   const problemRef = useRef(null);
   const includesRef = useRef(null);
@@ -130,6 +137,13 @@ export default function ServicePageLayout({
             <p className="text-2xl md:text-3xl text-white/80 leading-relaxed max-w-2xl">
               {heroDescription}
             </p>
+            {booking && (
+              <BookCall
+                service={booking.service}
+                whatsappText={booking.whatsappText}
+                className="mt-8"
+              />
+            )}
           </motion.div>
         </div>
         <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-[var(--background)] to-transparent hidden" />
@@ -306,6 +320,13 @@ export default function ServicePageLayout({
           >
             <h2 className="text-3xl md:text-4xl font-bold mb-4">{ctaTitle}</h2>
             <p className="text-white/70 text-lg mb-8">{ctaDescription}</p>
+            {booking ? (
+              <BookCall
+                service={booking.service}
+                whatsappText={booking.whatsappText}
+                className="justify-center"
+              />
+            ) : (
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/contact" className="btn btn-accent text-lg px-8 py-4">
                 לתיאום שיחת היכרות
@@ -320,6 +341,7 @@ export default function ServicePageLayout({
                 </span>
               </Link>
             </div>
+            )}
           </motion.div>
         </div>
       </section>

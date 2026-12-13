@@ -2,8 +2,16 @@
 
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
+import BookCall from "@/components/ui/BookCall";
+import { jsonLdString, serviceJsonLd } from "@/lib/seo";
+import {
+  TRAINING_BOOKING,
+  TRAINING_DESCRIPTION,
+  TRAINING_FAQS,
+  TRAINING_TITLE,
+} from "./content";
 import {
   HandHelping,
   TrendingUp,
@@ -17,7 +25,44 @@ import {
   Beer,
   ShieldCheck,
   Coffee,
+  Check,
+  ChevronDown,
 } from "lucide-react";
+
+const forWhom = [
+  "בעלי מסעדות, בתי קפה וברים שרוצים שירות אחיד ומכירה טבעית יותר",
+  "מנהלים עם צוות חדש או תחלופה גבוהה, שצריכים סטנדרט שאפשר להעביר לכל עובד חדש",
+  "צוותים ותיקים שעובדים קשה, אבל כל אחד נותן שירות אחר",
+  "עסקים לפני פתיחה, שצריכים צוות מוכן מהיום הראשון",
+  "מלונות ועסקי אירוח שרוצים חוויית אורח אחידה בכל המשמרות",
+];
+
+const practice = [
+  "שלבי השירות: קבלת אורח, הושבה, הזמנה, ליווי הארוחה וסיום ביקור",
+  "מכירה טבעית שלא מרגישה דוחפת: המלצה, אפסייל והגדלת החשבון הממוצע",
+  "הצגת התפריט, המנות והמשקאות בביטחון",
+  "עבודה בעומס ותיאום בין פלור, מטבח ובר",
+  "טיפול בתלונות, בתקלות ובאורחים מורכבים",
+  "ניהול משמרת לאחמ\"שים: קצב, החלטות והובלת הצוות",
+];
+
+const bookingSteps = [
+  {
+    title: "שולחים הודעה",
+    description:
+      "ממלאים טופס קצר, שולחים הודעה בוואטסאפ או מתקשרים. מספיק לספר בכמה מילים על העסק ועל הצוות.",
+  },
+  {
+    title: "שיחת היכרות",
+    description:
+      "נבין יחד מה קורה אצלכם בשירות ובמכירה, ומה הצוות צריך לתרגל.",
+  },
+  {
+    title: "הצעה מסודרת",
+    description:
+      "אני בונה תהליך שמתאים למקום ושולחת הצעה. הדרכה עולה בדרך כלל 1,500 עד 2,500 ש\"ח לפני מע\"מ.",
+  },
+];
 
 const trainingTypes: {
   icon: React.ComponentType<{ size?: number; className?: string }>;
@@ -97,9 +142,21 @@ export default function TrainingPage() {
 
   const gridInView = useInView(gridRef, { once: true, margin: "-100px" });
   const ctaInView = useInView(ctaRef, { once: true, margin: "-100px" });
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
+
+  const jsonLd = serviceJsonLd({
+    name: TRAINING_TITLE,
+    description: TRAINING_DESCRIPTION,
+    path: "/services/training",
+    faqs: TRAINING_FAQS,
+  });
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }}
+      />
       {/* Hero Section */}
       <section
         ref={heroRef}
@@ -124,46 +181,101 @@ export default function TrainingPage() {
             className="max-w-3xl"
           >
             <span className="text-[var(--accent)] font-bold text-[2rem] mb-6 block">
-                הדרכות מקצועיות
+                לבעלי מסעדות, בתי קפה וברים
               </span>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-3">
-              הדרכות לצוותים
+              {TRAINING_TITLE}
             </h1>
             <p className="text-2xl md:text-3xl text-white/80 leading-relaxed max-w-2xl">
-              הצוות שלכם הוא הפנים של העסק. אני נותנת להם את הביטחון, הכלים
-              והידע לתת שירות יוצא מן הכלל ולמכור בלי להתאמץ.
+              הדרכת מלצרים וצוותי פלור שמתקיימת אצלכם במקום. הצוות מתרגל
+              שירות ומכירה על הפלור שלכם, לפי התפריט והקהל שלכם.
             </p>
+            <BookCall
+              service={TRAINING_BOOKING.service}
+              whatsappText={TRAINING_BOOKING.whatsappText}
+              className="mt-8"
+            />
           </motion.div>
         </div>
         <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-[var(--background)] to-transparent hidden" />
       </section>
 
 
-      {/* Intro Section */}
+      {/* For whom */}
       <section className="section-padding bg-[var(--background)]">
         <div className="container-custom">
-          <div className="max-w-3xl mx-auto text-center">
+          <div className="max-w-3xl mx-auto">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
+              className="text-center mb-8"
             >
               <h2 className="text-3xl md:text-4xl font-bold mb-6">
-                למה הדרכה עושה את ההבדל?
+                למי ההדרכות מיועדות
               </h2>
               <p className="text-[var(--text-secondary)] text-lg leading-relaxed">
-                עובד שמרגיש בטוח בתפקיד שלו נותן שירות טוב יותר, מוכר יותר ונשאר
-                יותר זמן. ההדרכות שלי בנויות מניסיון אמיתי בשטח – לא תיאוריה,
-                אלא כלים שעובדים.
+                ההדרכות מיועדות לבעלי עסקים ולמנהלים שרוצים להדריך את הצוות
+                שלהם. זה לא קורס מלצרות למי שמחפש ללמוד את המקצוע לבד: אני
+                מגיעה אליכם ועובדת עם הצוות כולו.
               </p>
             </motion.div>
+            <ul className="grid sm:grid-cols-2 gap-4">
+              {forWhom.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-3 p-4 bg-white rounded-lg"
+                >
+                  <span className="flex-shrink-0 w-6 h-6 bg-[var(--accent)]/10 rounded-full flex items-center justify-center mt-0.5">
+                    <Check size={14} className="text-[var(--accent)]" aria-hidden="true" />
+                  </span>
+                  <span className="text-[var(--text-primary)]">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* What the team practises */}
+      <section className="section-padding bg-white">
+        <div className="container-custom">
+          <div className="max-w-3xl mx-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="text-center mb-8"
+            >
+              <h2 className="text-3xl md:text-4xl font-bold mb-6">
+                מה הצוות מתרגל
+              </h2>
+              <p className="text-[var(--text-secondary)] text-lg leading-relaxed">
+                התרגול נעשה במשמרת אמיתית: אני צמודה לצוות, מדגימה, מתקנת
+                ונותנת משוב בזמן אמת. לא תיאוריה, אלא כלים שעובדים כבר באותו ערב.
+              </p>
+            </motion.div>
+            <ul className="grid sm:grid-cols-2 gap-4">
+              {practice.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-3 p-4 bg-[var(--background)] rounded-lg"
+                >
+                  <span className="flex-shrink-0 w-6 h-6 bg-[var(--accent)]/10 rounded-full flex items-center justify-center mt-0.5">
+                    <Check size={14} className="text-[var(--accent)]" aria-hidden="true" />
+                  </span>
+                  <span className="text-[var(--text-primary)]">{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
       {/* Training Types Grid */}
-      <section ref={gridRef} className="section-padding bg-white">
+      <section ref={gridRef} className="section-padding bg-[var(--background)]">
         <div className="container-custom">
           <motion.h2
             initial={{ opacity: 0, y: 30 }}
@@ -171,7 +283,7 @@ export default function TrainingPage() {
             transition={{ duration: 0.6 }}
             className="text-3xl md:text-4xl font-bold mb-12 text-center"
           >
-            סוגי הדרכות
+            ההדרכות שלי
           </motion.h2>
           <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
             {trainingTypes.map((training, index) => (
@@ -183,7 +295,7 @@ export default function TrainingPage() {
               >
                 <Link
                   href={training.href}
-                  className="group block p-8 bg-[var(--background)] rounded-lg hover:shadow-lg transition-all duration-300 h-full"
+                  className="group block p-8 bg-white rounded-lg hover:shadow-lg transition-all duration-300 h-full"
                 >
                   <div className="flex items-start gap-4">
                     <div className="flex-shrink-0 w-12 h-12 bg-[var(--accent)]/10 rounded-lg flex items-center justify-center group-hover:bg-[var(--accent)] transition-colors">
@@ -216,7 +328,7 @@ export default function TrainingPage() {
       </section>
 
       {/* Why Me Section */}
-      <section className="section-padding bg-[var(--background)]">
+      <section className="section-padding bg-white">
         <div className="container-custom">
           <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
             {[
@@ -252,6 +364,93 @@ export default function TrainingPage() {
         </div>
       </section>
 
+      {/* How to book a call */}
+      <section className="section-padding bg-[var(--background)]">
+        <div className="container-custom">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">
+              איך קובעים שיחה
+            </h2>
+            <ol className="grid md:grid-cols-3 gap-8 mb-10">
+              {bookingSteps.map((step, index) => (
+                <li key={step.title} className="text-center">
+                  <span className="mx-auto mb-4 w-14 h-14 bg-[var(--accent)] rounded-full flex items-center justify-center text-white font-bold text-xl">
+                    {index + 1}
+                  </span>
+                  <h3 className="text-xl font-bold mb-2">{step.title}</h3>
+                  <p className="text-[var(--text-secondary)] leading-relaxed">
+                    {step.description}
+                  </p>
+                </li>
+              ))}
+            </ol>
+            <BookCall
+              service={TRAINING_BOOKING.service}
+              whatsappText={TRAINING_BOOKING.whatsappText}
+              tone="light"
+              className="justify-center"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="section-padding bg-white">
+        <div className="container-custom">
+          <div className="text-center mb-12">
+            <span className="text-[var(--accent)] font-bold mb-4 block text-[2rem]">
+              שאלות ותשובות
+            </span>
+            <h2 className="text-3xl md:text-4xl font-bold">
+              שאלות שבעלי עסקים שואלים
+            </h2>
+          </div>
+          <div className="max-w-3xl mx-auto space-y-4">
+            {TRAINING_FAQS.map((faq, index) => (
+              <div
+                key={faq.question}
+                className="bg-[var(--background)] rounded-xl border border-[var(--border-light)] overflow-hidden"
+              >
+                <h3>
+                  <button
+                    onClick={() => setOpenFaqIndex(openFaqIndex === index ? null : index)}
+                    className="w-full flex items-center justify-between p-6 text-right cursor-pointer"
+                    aria-expanded={openFaqIndex === index}
+                    aria-controls={`training-faq-${index}`}
+                  >
+                    <span className="text-lg font-bold text-[var(--text-primary)] leading-relaxed">
+                      {faq.question}
+                    </span>
+                    <ChevronDown
+                      size={22}
+                      aria-hidden="true"
+                      className={`text-[var(--accent)] shrink-0 mr-4 transition-transform duration-300 ${
+                        openFaqIndex === index ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+                </h3>
+                <div
+                  id={`training-faq-${index}`}
+                  role="region"
+                  className={`grid transition-all duration-300 ease-in-out ${
+                    openFaqIndex === index
+                      ? "grid-rows-[1fr] opacity-100"
+                      : "grid-rows-[0fr] opacity-0"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <p className="px-6 pb-6 text-[var(--text-secondary)] leading-relaxed">
+                      {faq.answer}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* CTA Section */}
       <section
         ref={ctaRef}
@@ -270,20 +469,11 @@ export default function TrainingPage() {
             <p className="text-white/70 text-lg mb-8">
               בואו נדבר על הדרכה שתעשה את ההבדל.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/contact" className="btn btn-accent text-lg px-8 py-4">
-                לתיאום שיחת היכרות
-              </Link>
-              <Link
-                href="/services"
-                className="btn border-2 border-white text-white hover:bg-white hover:text-[var(--foreground)] text-lg px-8 py-4 transition-all duration-300"
-              >
-                <span className="flex items-center gap-2">
-                  לכל השירותים
-                  <ArrowLeft size={18} />
-                </span>
-              </Link>
-            </div>
+            <BookCall
+              service={TRAINING_BOOKING.service}
+              whatsappText={TRAINING_BOOKING.whatsappText}
+              className="justify-center"
+            />
           </motion.div>
         </div>
       </section>

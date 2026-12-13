@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Phone, Mail, MessageCircle, Send, CheckCircle, AlertCircle, MapPin, Clock } from "lucide-react";
 
@@ -56,6 +56,15 @@ export default function ContactPage() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
+
+  // A service page links here with ?service=<value>, so the visitor does not
+  // have to pick the service again and the lead e-mail says where they came from.
+  useEffect(() => {
+    const service = new URLSearchParams(window.location.search).get("service");
+    if (service && serviceInterests.some((s) => s.value === service)) {
+      setFormData((prev) => (prev.serviceInterest ? prev : { ...prev, serviceInterest: service }));
+    }
+  }, []);
 
   const validateForm = (): boolean => {
     const newErrors: FormErrors = {};
