@@ -7,6 +7,7 @@ const footerLinks = {
     { href: "/about", label: "אודות" },
     { href: "/services", label: "שירותים" },
     { href: "/services/training", label: "הדרכות" },
+    { href: "/services/consulting", label: "ייעוץ למסעדות" },
     { href: "/catalog", label: "קורסים דיגיטליים" },
     // Shown once the first article is published.
     ...(publishedArticles().length > 0 ? [{ href: "/articles", label: "מאמרים" }] : []),
