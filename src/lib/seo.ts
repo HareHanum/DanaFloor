@@ -104,7 +104,10 @@ export function organizationJsonLd() {
         areaServed: { "@type": "Country", name: "Israel" },
         knowsLanguage: "he",
         founder: { "@id": `${SITE_URL}/#dana` },
-        sameAs: ["https://www.instagram.com/danashimroni/"],
+        sameAs: [
+          "https://www.instagram.com/danashimroni/",
+          "https://www.facebook.com/profile.php?id=61588546539188",
+        ],
       },
       {
         "@type": "Person",
@@ -116,7 +119,10 @@ export function organizationJsonLd() {
           "יועצת אירוח ומייסדת FLOOR D.a.N.A. 15+ שנות ניסיון בפלור, בניהול ובהדרכת צוותים במסעדות ובבתי קפה.",
         url: `${SITE_URL}/about`,
         worksFor: { "@id": `${SITE_URL}/#organization` },
-        sameAs: ["https://www.instagram.com/danashimroni/"],
+        sameAs: [
+          "https://www.instagram.com/danashimroni/",
+          "https://www.facebook.com/dana.shimroni",
+        ],
       },
       {
         "@type": "WebSite",
