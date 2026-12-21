@@ -234,6 +234,17 @@ export default function TrainingPage() {
                 </li>
               ))}
             </ul>
+            <p className="text-center text-[var(--text-secondary)] mt-8 leading-relaxed">
+              כשהבעיה גדולה מהצוות, למשל סדר העבודה במשמרת או ניהול המקום,
+              מתאים יותר{" "}
+              <Link
+                href="/services/consulting"
+                className="text-[var(--accent)] font-medium underline underline-offset-4"
+              >
+                ייעוץ למסעדות
+              </Link>
+              .
+            </p>
           </div>
         </div>
       </section>

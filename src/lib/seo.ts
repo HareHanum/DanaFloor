@@ -89,22 +89,40 @@ export function organizationJsonLd() {
         logo: `${SITE_URL}/icon-512.png`,
         image: `${SITE_URL}/opengraph-image`,
         description:
-          "ייעוץ והדרכות שירות ומכירות למסעדות, בתי קפה, ברים ומלונות.",
+          "ייעוץ והדרכות שירות ומכירות למסעדות, בתי קפה, ברים ומלונות. 15+ שנות ניסיון, 50+ עסקים שלוו ו-400+ אנשי צוות שהודרכו.",
+        priceRange: "1,500-2,500 ₪ להדרכה, לפני מע\"מ",
+        knowsAbout: [
+          "הדרכת מלצרים",
+          "הדרכת שירות ומכירות למסעדות",
+          "ייעוץ למסעדות ובתי קפה",
+          "ליווי פתיחת מסעדה",
+          "הדרכת אחמ\"שים ומנהלי משמרת",
+          "הדרכת מארחות",
+        ],
         telephone: "+972526589291",
         email: "dana@floor-dana.com",
         areaServed: { "@type": "Country", name: "Israel" },
         knowsLanguage: "he",
         founder: { "@id": `${SITE_URL}/#dana` },
-        sameAs: ["https://www.instagram.com/danashimroni/"],
+        sameAs: [
+          "https://www.instagram.com/danashimroni/",
+          "https://www.facebook.com/profile.php?id=61588546539188",
+        ],
       },
       {
         "@type": "Person",
         "@id": `${SITE_URL}/#dana`,
         name: "דנה שמרוני",
+        alternateName: "Dana Shimroni",
         jobTitle: "יועצת אירוח",
+        description:
+          "יועצת אירוח ומייסדת FLOOR D.a.N.A. 15+ שנות ניסיון בפלור, בניהול ובהדרכת צוותים במסעדות ובבתי קפה.",
         url: `${SITE_URL}/about`,
         worksFor: { "@id": `${SITE_URL}/#organization` },
-        sameAs: ["https://www.instagram.com/danashimroni/"],
+        sameAs: [
+          "https://www.instagram.com/danashimroni/",
+          "https://www.facebook.com/dana.shimroni",
+        ],
       },
       {
         "@type": "WebSite",
