@@ -114,6 +114,7 @@ export function organizationJsonLd() {
         "@id": `${SITE_URL}/#dana`,
         name: "דנה שמרוני",
         alternateName: "Dana Shimroni",
+        image: `${SITE_URL}/media/main-hero.jpeg`,
         jobTitle: "יועצת אירוח",
         description:
           "יועצת אירוח ומייסדת FLOOR D.a.N.A. 15+ שנות ניסיון בפלור, בניהול ובהדרכת צוותים במסעדות ובבתי קפה.",
