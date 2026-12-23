@@ -120,6 +120,13 @@ export function organizationJsonLd() {
           "יועצת אירוח ומייסדת FLOOR D.a.N.A. 15+ שנות ניסיון בפלור, בניהול ובהדרכת צוותים במסעדות ובבתי קפה.",
         url: `${SITE_URL}/about`,
         worksFor: { "@id": `${SITE_URL}/#organization` },
+        // Lists Dana as a lecturer on service, hospitality and running a
+        // restaurant team: a third-party source that confirms her expertise.
+        subjectOf: {
+          "@type": "WebPage",
+          url: "https://ext.shenkar.ac.il/courses/88",
+          name: "מסעדנים מלמדים מסעדנות | שנקר לימודי חוץ",
+        },
         sameAs: [
           "https://www.instagram.com/danashimroni/",
           "https://www.facebook.com/dana.shimroni",

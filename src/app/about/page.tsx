@@ -202,6 +202,36 @@ export default function AboutPage() {
           </div>
         </section>
 
+        {/* Teaching */}
+        <section className="section-padding bg-[var(--background)]">
+          <div className="container-custom">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="text-center max-w-3xl mx-auto"
+            >
+              <span className="text-[var(--accent)] font-bold mb-4 block text-[2rem]">
+                מלמדת גם בשנקר
+              </span>
+              <p className="text-[var(--text-secondary)] text-lg leading-relaxed">
+                אני מרצה בתכנית &quot;מסעדנים מלמדים מסעדנות&quot; של שנקר לימודי
+                חוץ, לצד בכירי ענף המסעדנות בישראל. בתכנית אני מלמדת את עקרונות
+                השירות והאירוח, בניית מערכי תפעול וניהול צוותי מסעדה.
+              </p>
+              <a
+                href="https://ext.shenkar.ac.il/courses/88"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block mt-4 font-medium text-[var(--accent)] hover:underline"
+              >
+                לעמוד התכנית בשנקר
+              </a>
+            </motion.div>
+          </div>
+        </section>
+
         {/* CTA Section */}
         <section className="section-padding bg-white">
           <div className="container-custom">
