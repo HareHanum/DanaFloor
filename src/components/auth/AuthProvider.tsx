@@ -84,7 +84,8 @@ export default function AuthProvider({
 
   async function signOut() {
     if (!supabase) return;
-    await supabase.auth.signOut();
+    // This device only. The default also signs the person out of the Floor D.a.N.A app, which shares these accounts.
+    await supabase.auth.signOut({ scope: "local" });
     setUser(null);
     setProfile(null);
     window.location.href = "/";
