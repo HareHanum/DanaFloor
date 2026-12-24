@@ -39,6 +39,7 @@ const STATIC_PAGES: { path: string; priority: number }[] = [
   { path: "/privacy", priority: 0.2 },
   { path: "/terms", priority: 0.2 },
   { path: "/refund", priority: 0.2 },
+  { path: "/accessibility", priority: 0.2 },
 ];
 
 async function publishedCourses(): Promise<MetadataRoute.Sitemap> {

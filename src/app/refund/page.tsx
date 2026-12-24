@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import SellerDetails from "@/components/ui/SellerDetails";
 
 export default function RefundPage() {
   return (
@@ -42,7 +43,7 @@ export default function RefundPage() {
                   1.1 מדיניות זו מסדירה את התנאים לביטול עסקאות והחזרים בגין רכישת קורסים דיגיטליים באתר floor-dana.com (להלן: &quot;האתר&quot;), המופעל על ידי דנה שמרוני – FLOOR D.a.N.A (להלן: &quot;העסק&quot;).
                 </p>
                 <p className="text-[var(--text-secondary)] mb-3">
-                  1.2 מדיניות זו מהווה חלק בלתי נפרד מ<a href="/terms" className="text-[var(--accent)] hover:underline">תקנון האתר</a>.
+                  1.2 מדיניות זו מהווה חלק בלתי נפרד מ<a href="/terms" className="underline hover:text-[var(--foreground)]">תקנון האתר</a>.
                 </p>
                 <p className="text-[var(--text-secondary)]">
                   1.3 מדיניות זו מנוסחת בלשון זכר מטעמי נוחות בלבד, אך מתייחסת לכל המגדרים.
@@ -102,7 +103,7 @@ export default function RefundPage() {
               <div>
                 <h2 className="text-2xl font-bold mb-4">5. אופן הגשת בקשה לבדיקת החזר</h2>
                 <p className="text-[var(--text-secondary)] mb-3">
-                  5.1 בקשה לבדיקת החזר במקרים המנויים בסעיף 3 תוגש בכתב באמצעות דואר אלקטרוני לכתובת <a href="mailto:dana@floor-dana.com" className="text-[var(--accent)] hover:underline">dana@floor-dana.com</a>, ותכלול:
+                  5.1 בקשה לבדיקת החזר במקרים המנויים בסעיף 3 תוגש בכתב באמצעות דואר אלקטרוני לכתובת <a href="mailto:dana@floor-dana.com" className="underline hover:text-[var(--foreground)]">dana@floor-dana.com</a>, ותכלול:
                 </p>
                 <ul className="text-[var(--text-secondary)] list-none space-y-2 pr-4">
                   <li>(א) שם מלא ופרטי חשבון המשתמש;</li>
@@ -144,11 +145,7 @@ export default function RefundPage() {
                 <p className="text-[var(--text-secondary)] mb-3">
                   לכל שאלה בנוגע למדיניות הביטולים או להגשת בקשה, ניתן לפנות אלינו:
                 </p>
-                <p className="text-[var(--text-secondary)]">
-                  דנה שמרוני – FLOOR D.a.N.A<br />
-                  דואר אלקטרוני: <a href="mailto:dana@floor-dana.com" className="text-[var(--accent)] hover:underline">dana@floor-dana.com</a><br />
-                  טלפון: 052-658-9291
-                </p>
+                <SellerDetails />
               </div>
 
             </div>

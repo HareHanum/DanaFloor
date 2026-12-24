@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import SellerDetails from "@/components/ui/SellerDetails";
 
 export default function PrivacyPage() {
   return (
@@ -236,11 +237,7 @@ export default function PrivacyPage() {
                 <p className="text-[var(--text-secondary)] mb-3">
                   לכל שאלה, בירור או בקשה בנוגע למדיניות הפרטיות, ניתן לפנות אלינו:
                 </p>
-                <p className="text-[var(--text-secondary)]">
-                  דנה שמרוני – FLOOR D.a.N.A<br />
-                  דואר אלקטרוני: dana@floor-dana.com<br />
-                  טלפון: 052-658-9291
-                </p>
+                <SellerDetails />
                 <p className="text-[var(--text-secondary)] mt-3">
                   במידה ואינך מרוצה מהטיפול בפנייתך, באפשרותך לפנות לרשם מאגרי המידע ברשות להגנת הפרטיות, משרד המשפטים.
                 </p>

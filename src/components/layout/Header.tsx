@@ -41,13 +41,15 @@ const navItems = [
 ];
 
 export default function Header() {
-  const [isScrolled, setIsScrolled] = useState(false);
+  const [hasScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isServicesOpen, setIsServicesOpen] = useState(false);
   const [isTrainingsOpen, setIsTrainingsOpen] = useState(false);
   const servicesRef = useRef<HTMLLIElement>(null);
   const trainingsRef = useRef<HTMLLIElement>(null);
   const pathname = usePathname();
+  // /unsubscribe has no dark area under the header, so white links would not show.
+  const isScrolled = hasScrolled || pathname === "/unsubscribe";
   const { user, profile, loading: authLoading, signOut } = useAuth();
 
   const isServicePage = pathname.startsWith("/services") && !pathname.startsWith("/services/training");

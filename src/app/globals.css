@@ -238,14 +238,61 @@ h6 {
   top: 0;
 }
 
-/* Accessibility widget: High Contrast */
+/* Accessibility widget: High Contrast.
+   Darkens the palette on light areas and lightens it inside dark ones, so text
+   reaches at least 4.5:1. The colours are listed in /accessibility. */
 html.a11y-high-contrast {
-  filter: contrast(1.4);
+  --background: #ffffff;
+  --foreground: #000000;
+  --accent: #8a3a08;
+  --accent-dark: #6b2c05;
+  --text-primary: #000000;
+  --text-secondary: #262626;
+  --text-muted: #404040;
+  --border-light: #767676;
+  --border-dark: #595959;
 }
 
-html.a11y-high-contrast body {
-  background: #000 !important;
-  color: #fff !important;
+html.a11y-high-contrast .bg-\[var\(--foreground\)\],
+html.a11y-high-contrast .from-\[var\(--foreground\)\],
+html.a11y-high-contrast section:has(> video, > div > video, > .from-\[var\(--foreground\)\]) {
+  --accent: #ffb787;
+  --accent-dark: #ffd0ae;
+  --text-muted: #e5e5e5;
+}
+
+html.a11y-high-contrast .bg-\[var\(--foreground\)\] .btn-accent,
+html.a11y-high-contrast .from-\[var\(--foreground\)\] .btn-accent,
+html.a11y-high-contrast section:has(> video, > div > video, > .from-\[var\(--foreground\)\]) .btn-accent,
+html.a11y-high-contrast .bg-\[var\(--foreground\)\] .bg-\[var\(--accent\)\],
+html.a11y-high-contrast .from-\[var\(--foreground\)\] .bg-\[var\(--accent\)\] {
+  color: #000000;
+}
+
+/* A white card inside a dark area goes back to the light-area colours. */
+html.a11y-high-contrast .bg-\[var\(--foreground\)\] .bg-white,
+html.a11y-high-contrast .from-\[var\(--foreground\)\] .bg-white {
+  --accent: #8a3a08;
+  --accent-dark: #6b2c05;
+  --text-muted: #404040;
+}
+
+html.a11y-high-contrast .bg-white .btn-accent {
+  color: #ffffff !important;
+}
+
+/* Text over a video: a darker layer between them. */
+html.a11y-high-contrast video ~ .bg-black\/50 {
+  background-color: rgb(0 0 0 / 0.8);
+}
+
+html.a11y-high-contrast [class*="text-white/"] {
+  color: #ffffff;
+}
+
+html.a11y-high-contrast main p a,
+html.a11y-high-contrast main li a {
+  text-decoration: underline;
 }
 
 /* Accessibility widget: Highlight Links */
