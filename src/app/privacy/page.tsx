@@ -74,6 +74,9 @@ export default function PrivacyPage() {
                 <p className="text-[var(--text-secondary)]">
                   <strong>2.7 העדפות נגישות</strong> – האתר שומר העדפות נגישות באחסון המקומי של הדפדפן (localStorage). מידע זה נשמר במכשירך בלבד ואינו נשלח אלינו.
                 </p>
+                <p className="text-[var(--text-secondary)] mt-3">
+                  <strong>2.8 מסירת המידע מרצון</strong> – אין חובה חוקית למסור לנו מידע, והמסירה תלויה ברצונך ובהסכמתך. ללא פרטי החובה בטופס לא נוכל לטפל בפנייה, וללא פרטי החשבון והתשלום לא ניתן לרכוש קורס ולצפות בו.
+                </p>
               </div>
 
               <div>
