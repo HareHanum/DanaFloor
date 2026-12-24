@@ -2,6 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { Resend } from "resend";
 import { fetchTransactionByPageRequestUid } from "./client";
 import { escapeHtml } from "@/lib/security/escape";
+import { SELLER, sellerLines } from "@/lib/seller";
 
 const DANA_NOTIFICATION_EMAIL = "dana@floor-dana.com";
 
@@ -207,6 +208,7 @@ async function sendPurchaseEmails(
       firstName,
       courseTitle: course.title,
       courseSlug: course.slug,
+      amountShekels,
       appUrl,
     }).catch((e) => console.error("customer welcome email failed:", e)),
 
@@ -229,10 +231,20 @@ async function sendCustomerWelcome(args: {
   firstName: string;
   courseTitle: string;
   courseSlug: string;
+  amountShekels: number;
   appUrl: string;
 }) {
   const greeting = args.firstName ? `${escapeHtml(args.firstName)},` : "שלום,";
   const courseTitle = escapeHtml(args.courseTitle);
+  const amount = args.amountShekels.toLocaleString("he-IL", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+  // The written details a remote sale has to give the buyer.
+  const seller = [
+    escapeHtml(SELLER.name),
+    ...sellerLines().map((l) => `${escapeHtml(l.label)}: ${escapeHtml(l.value)}`),
+  ].join("<br>");
   const courseLink = `${args.appUrl}/courses/${encodeURIComponent(args.courseSlug)}`;
 
   await args.resend.emails.send({
@@ -278,6 +290,16 @@ async function sendCustomerWelcome(args: {
             בהצלחה,<br>
             דנה
           </p>
+
+          <div style="font-size: 13px; color: #666; margin: 32px 0 0; padding-top: 16px; border-top: 1px solid #ddd;">
+            <strong>פרטי הרכישה</strong><br>
+            קורס דיגיטלי: ${courseTitle}<br>
+            סכום ששולם: ₪${amount}, כולל מע&quot;מ<br>
+            תקופת הגישה והתנאים: <a href="${args.appUrl}/terms" style="color: #666;">תקנון האתר</a><br>
+            ביטול והחזר: <a href="${args.appUrl}/refund" style="color: #666;">מדיניות ביטולים והחזרים</a><br><br>
+            <strong>פרטי המוכרת</strong><br>
+            ${seller}
+          </div>
         </div>
       </div>
     `,

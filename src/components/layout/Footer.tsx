@@ -107,6 +107,10 @@ export default function Footer() {
             <Link href="/refund" className="hover:text-[var(--accent)] transition-colors">
               ביטולים והחזרים
             </Link>
+            <span>|</span>
+            <Link href="/accessibility" className="hover:text-[var(--accent)] transition-colors">
+              הצהרת נגישות
+            </Link>
           </div>
         </div>
       </div>

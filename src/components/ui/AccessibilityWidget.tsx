@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import { usePathname } from "next/navigation";
 import { X, Type, Contrast, MousePointer2, Link2, RotateCcw } from "lucide-react";
 
 interface AccessibilityState {
@@ -19,7 +20,30 @@ const defaultState: AccessibilityState = {
   stopAnimations: false,
 };
 
+function applySettings(s: AccessibilityState) {
+  const html = document.documentElement;
+
+  html.style.fontSize = s.fontSize === 0 ? "" : `${100 + s.fontSize * 10}%`;
+  html.classList.toggle("a11y-high-contrast", s.highContrast);
+  html.classList.toggle("a11y-highlight-links", s.highlightLinks);
+  html.classList.toggle("a11y-big-cursor", s.bigCursor);
+  html.classList.toggle("a11y-stop-animations", s.stopAnimations);
+  applyVideos(s.stopAnimations);
+}
+
+/** Background videos stop and start with the animations. */
+function applyVideos(stop: boolean) {
+  document.querySelectorAll<HTMLVideoElement>("video[autoplay]").forEach((v) => {
+    if (stop) {
+      v.pause();
+    } else if (v.paused) {
+      v.play().catch(() => {});
+    }
+  });
+}
+
 export default function AccessibilityWidget() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [state, setState] = useState<AccessibilityState>(defaultState);
 
@@ -32,25 +56,6 @@ export default function AccessibilityWidget() {
     }
   }, []);
 
-  const applySettings = useCallback((s: AccessibilityState) => {
-    const html = document.documentElement;
-
-    // Font size
-    html.style.fontSize = s.fontSize === 0 ? "" : `${100 + s.fontSize * 10}%`;
-
-    // High contrast
-    html.classList.toggle("a11y-high-contrast", s.highContrast);
-
-    // Highlight links
-    html.classList.toggle("a11y-highlight-links", s.highlightLinks);
-
-    // Big cursor
-    html.classList.toggle("a11y-big-cursor", s.bigCursor);
-
-    // Stop animations
-    html.classList.toggle("a11y-stop-animations", s.stopAnimations);
-  }, []);
-
   const updateState = useCallback(
     (updates: Partial<AccessibilityState>) => {
       setState((prev) => {
@@ -60,14 +65,34 @@ export default function AccessibilityWidget() {
         return next;
       });
     },
-    [applySettings]
+    []
   );
 
   const reset = useCallback(() => {
     setState(defaultState);
     localStorage.removeItem("a11y-settings");
     applySettings(defaultState);
-  }, [applySettings]);
+  }, []);
+
+  // A new page brings its own background video. It starts by itself, so the
+  // "play" listener stops it even when it was not ready yet.
+  useEffect(() => {
+    if (!state.stopAnimations) return;
+    applyVideos(true);
+    const onPlay = (e: Event) => {
+      if (e.target instanceof HTMLVideoElement && e.target.autoplay) e.target.pause();
+    };
+    document.addEventListener("play", onPlay, true);
+    return () => document.removeEventListener("play", onPlay, true);
+  }, [pathname, state.stopAnimations]);
+
+  // Escape closes the panel, like the header menus.
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setIsOpen(false);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [isOpen]);
 
   const isModified =
     state.fontSize !== 0 ||

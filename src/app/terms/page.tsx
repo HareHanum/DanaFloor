@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import SellerDetails from "@/components/ui/SellerDetails";
 
 export default function TermsPage() {
   return (
@@ -34,7 +35,7 @@ export default function TermsPage() {
                   1.2 תקנון זה מהווה הסכם משפטי מחייב בינך, המשתמש/ת באתר (להלן: &quot;המשתמש&quot;), לבין העסק. עצם הגלישה באתר, יצירת חשבון משתמש, רכישת קורס דיגיטלי או שימוש בשירותים אחרים מהווים הסכמה מלאה לתנאי תקנון זה.
                 </p>
                 <p className="text-[var(--text-secondary)] mb-3">
-                  1.3 בהשלמת רכישה דרך האתר, המשתמש מאשר כי קרא את תקנון זה, את <a href="/privacy" className="text-[var(--accent)] hover:underline">מדיניות הפרטיות</a> ואת <a href="/refund" className="text-[var(--accent)] hover:underline">מדיניות הביטולים וההחזרים</a>, והוא מסכים להם במלואם.
+                  1.3 בהשלמת רכישה דרך האתר, המשתמש מאשר כי קרא את תקנון זה, את <a href="/privacy" className="underline hover:text-[var(--foreground)]">מדיניות הפרטיות</a> ואת <a href="/refund" className="underline hover:text-[var(--foreground)]">מדיניות הביטולים וההחזרים</a>, והוא מסכים להם במלואם.
                 </p>
                 <p className="text-[var(--text-secondary)] mb-3">
                   1.4 תקנון זה מנוסח בלשון זכר מטעמי נוחות בלבד, אך מתייחס לכל המגדרים.
@@ -94,7 +95,7 @@ export default function TermsPage() {
                   4.5 <strong>סירוב לעסקה</strong> – העסק רשאי לסרב לבצע עסקה, ללא צורך בנימוק, במקרים של חשד להונאה, פרטי לקוח שגויים, מניעה משפטית או מסחרית, או כל סיבה סבירה אחרת. במקרה כזה, אם בוצע חיוב, יוחזר הסכום במלואו.
                 </p>
                 <p className="text-[var(--text-secondary)]">
-                  4.6 <strong>ביטולים והחזרים</strong> – ראה <a href="/refund" className="text-[var(--accent)] hover:underline">מדיניות ביטולים והחזרים</a>.
+                  4.6 <strong>ביטולים והחזרים</strong> – ראה <a href="/refund" className="underline hover:text-[var(--foreground)]">מדיניות ביטולים והחזרים</a>.
                 </p>
               </div>
 
@@ -218,7 +219,7 @@ export default function TermsPage() {
                   11.1 העסק פועל להנגיש את האתר לאנשים עם מוגבלויות בהתאם להוראות חוק שוויון זכויות לאנשים עם מוגבלויות, התשנ&quot;ח-1998, ולתקן SI 5568.
                 </p>
                 <p className="text-[var(--text-secondary)]">
-                  11.2 בכל בעיית נגישות ניתן לפנות אל דנה שמרוני לקבלת סיוע ותיקון, בטלפון 052-658-9291 או בדואר אלקטרוני dana@floor-dana.com.
+                  11.2 בכל בעיית נגישות ניתן לפנות אל דנה שמרוני לקבלת סיוע ותיקון, בטלפון 052-658-9291 או בדואר אלקטרוני dana@floor-dana.com. פירוט מלא נמצא ב<a href="/accessibility" className="underline hover:text-[var(--foreground)]">הצהרת הנגישות</a>.
                 </p>
               </div>
 
@@ -244,11 +245,7 @@ export default function TermsPage() {
                 <p className="text-[var(--text-secondary)] mb-3">
                   לכל שאלה, הערה או בירור בנוגע לתקנון זה, ניתן לפנות אלינו:
                 </p>
-                <p className="text-[var(--text-secondary)]">
-                  דנה שמרוני – FLOOR D.a.N.A<br />
-                  דואר אלקטרוני: dana@floor-dana.com<br />
-                  טלפון: 052-658-9291
-                </p>
+                <SellerDetails />
               </div>
 
             </div>
