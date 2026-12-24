@@ -1,9 +1,7 @@
 // The seller details a remote sale has to give the buyer (Consumer Protection
 // Law, section 14ג). Shown on the terms, refund and privacy pages and in the
 // purchase e-mail. This repository and those pages are public.
-//
-// TODO before the first course is published: fill in `dealerNumber` and
-// `address` with what the owner approved. Until then the lines are left out.
+// The owner approved publishing these details on 2026-12-24.
 export const SELLER: {
   name: string;
   dealerNumber: string;
@@ -12,13 +10,13 @@ export const SELLER: {
   email: string;
 } = {
   name: "דנה שמרוני – FLOOR D.a.N.A",
-  dealerNumber: "",
-  address: "",
+  dealerNumber: "316592443",
+  address: "יצחק רבין 5, קרית אונו",
   phone: "052-658-9291",
   email: "dana@floor-dana.com",
 };
 
-/** The seller details as label and value, without the ones not known yet. */
+/** The seller details as label and value. An empty value is left out. */
 export function sellerLines(): { label: string; value: string }[] {
   return [
     { label: "עוסק מורשה מס'", value: SELLER.dealerNumber },
