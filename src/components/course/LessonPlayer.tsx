@@ -1,10 +1,12 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import "./playerHebrew";
 import MuxPlayer from "@mux/mux-player-react";
 import { Loader2, Lock, AlertCircle } from "lucide-react";
 
 interface LessonPlayerProps {
+  title: string;
   lessonId: string;
   playbackId: string | null;
   isPreview?: boolean;
@@ -25,6 +27,7 @@ const WATERMARK_POSITIONS: { top: string; left: string }[] = [
 ];
 
 export default function LessonPlayer({
+  title,
   lessonId,
   playbackId,
   isPreview,
@@ -118,22 +121,29 @@ export default function LessonPlayer({
   if (!playbackId) {
     return (
       <div className="aspect-video bg-gray-100 rounded-lg flex items-center justify-center">
-        <p className="text-[var(--text-muted)]">וידאו עדיין לא הועלה</p>
+        <p className="text-[var(--text-secondary)]">וידאו עדיין לא הועלה</p>
       </div>
     );
   }
 
   if (loading) {
     return (
-      <div className="aspect-video bg-gray-900 rounded-lg flex items-center justify-center">
-        <Loader2 size={32} className="animate-spin text-white" />
+      <div
+        role="status"
+        className="aspect-video bg-gray-900 rounded-lg flex items-center justify-center"
+      >
+        <span className="sr-only">הסרטון נטען</span>
+        <Loader2 size={32} aria-hidden="true" className="animate-spin text-white" />
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="aspect-video bg-gray-100 rounded-lg flex flex-col items-center justify-center gap-3 text-center px-4">
+      <div
+        role="alert"
+        className="aspect-video bg-gray-100 rounded-lg flex flex-col items-center justify-center gap-3 text-center px-4"
+      >
         {error.includes("גישה") || error.includes("פג") ? (
           <Lock size={32} className="text-[var(--text-muted)]" />
         ) : (
@@ -154,10 +164,11 @@ export default function LessonPlayer({
       style={{ WebkitUserSelect: "none", userSelect: "none" }}
     >
       <MuxPlayer
+        title={title}
         playbackId={playbackId}
         tokens={{ playback: token }}
         metadata={{
-          video_title: lessonId,
+          video_title: title,
           viewer_user_id: undefined,
         }}
         streamType="on-demand"
@@ -170,6 +181,7 @@ export default function LessonPlayer({
           viewer if a recording leaks. */}
       {viewerEmail && (
         <div
+          aria-hidden="true"
           className="pointer-events-none absolute z-10 transition-all duration-700 ease-in-out"
           style={{
             top: WATERMARK_POSITIONS[watermarkPos].top,

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import {
   BookOpen,
@@ -26,6 +26,13 @@ export default function PlatformHeader({
   const [menuOpen, setMenuOpen] = useState(false);
   const { signOut } = useAuth();
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+
   return (
     <header className="fixed top-0 right-0 left-0 z-50 bg-white border-b border-[var(--border-light)] h-16">
       <div className="container-custom h-full flex items-center justify-between">
@@ -37,7 +44,7 @@ export default function PlatformHeader({
           >
             FLOOR <span className="text-[var(--accent)]">D.a.N.A</span>
           </Link>
-          <nav className="hidden md:flex items-center gap-4">
+          <nav aria-label="ניווט ראשי" className="hidden md:flex items-center gap-4">
             <Link
               href="/courses"
               className="flex items-center gap-1.5 text-sm text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors"
@@ -58,6 +65,8 @@ export default function PlatformHeader({
         <div className="relative">
           <button
             onClick={() => setMenuOpen(!menuOpen)}
+            aria-label={`התפריט של ${userName}`}
+            aria-expanded={menuOpen}
             className="flex items-center gap-2 text-sm text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors"
           >
             <div className="w-8 h-8 rounded-full bg-[var(--accent)]/10 flex items-center justify-center">
@@ -116,7 +125,7 @@ export default function PlatformHeader({
                       setMenuOpen(false);
                       signOut();
                     }}
-                    className="flex items-center gap-2 px-4 py-2 text-sm text-red-500 hover:bg-red-50 w-full transition-colors"
+                    className="flex items-center gap-2 px-4 py-2 text-sm text-red-700 hover:bg-red-50 w-full transition-colors"
                   >
                     <LogOut size={14} />
                     התנתק

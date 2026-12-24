@@ -60,6 +60,7 @@ export default function LessonFooterBar({
           <Link
             href={`/courses/${courseSlug}/lessons/${prevLessonId}`}
             className="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-[var(--border-light)] hover:border-[var(--accent)] hover:bg-[var(--accent)]/5 transition-colors text-sm"
+            aria-label={`השיעור הקודם: ${prevLessonTitle ?? ""}`}
             title={prevLessonTitle || "שיעור קודם"}
           >
             <ArrowRight size={16} className="text-[var(--accent)]" />
@@ -77,6 +78,7 @@ export default function LessonFooterBar({
           <button
             onClick={toggleWatched}
             disabled={loading}
+            aria-pressed={completed}
             className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-medium transition-all ${
               completed
                 ? "bg-green-50 text-green-700 border border-green-200"
@@ -99,6 +101,7 @@ export default function LessonFooterBar({
           <Link
             href={`/courses/${courseSlug}/lessons/${nextLessonId}`}
             className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[var(--accent)] text-white hover:bg-[var(--accent-dark)] transition-colors text-sm"
+            aria-label={`השיעור הבא: ${nextLessonTitle ?? ""}`}
             title={nextLessonTitle || "שיעור הבא"}
           >
             <span className="hidden sm:inline truncate max-w-[120px]">

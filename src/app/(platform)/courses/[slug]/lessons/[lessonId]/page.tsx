@@ -177,6 +177,7 @@ export default async function LessonPage({
           {lesson.lesson_type === "video" && (
             <div className="mb-6">
               <LessonPlayer
+                title={lesson.title}
                 lessonId={lesson.id}
                 playbackId={lesson.mux_playback_id}
                 isPreview={lesson.is_preview}
@@ -228,7 +229,7 @@ export default async function LessonPage({
           {/* Attachments */}
           {attachments && attachments.length > 0 && (
             <div className="mb-6 bg-[var(--background)] rounded-lg p-5">
-              <h3 className="text-sm font-semibold mb-3">חומרים נלווים</h3>
+              <h2 className="text-sm font-semibold mb-3">חומרים נלווים</h2>
               <ul className="space-y-2">
                 {attachments.map((att) => (
                   <li key={att.id}>
@@ -242,6 +243,7 @@ export default async function LessonPage({
                         <FileIcon size={18} className="text-blue-500 shrink-0" />
                         <span className="flex-1 text-sm font-medium">
                           {att.title}
+                          <span className="sr-only"> (נפתח בחלון חדש)</span>
                         </span>
                         <DownloadIcon size={14} className="text-[var(--text-muted)]" />
                       </a>
@@ -255,6 +257,7 @@ export default async function LessonPage({
                         <Link2 size={18} className="text-green-500 shrink-0" />
                         <span className="flex-1 text-sm font-medium">
                           {att.title}
+                          <span className="sr-only"> (נפתח בחלון חדש)</span>
                         </span>
                         <ExternalLink size={14} className="text-[var(--text-muted)]" />
                       </a>

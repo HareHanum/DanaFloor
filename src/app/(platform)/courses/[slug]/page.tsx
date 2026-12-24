@@ -176,12 +176,12 @@ export default async function CourseOverviewPage({
             className="bg-white rounded-xl border border-[var(--border-light)] overflow-hidden"
           >
             <div className="px-5 py-4 border-b border-[var(--border-light)] bg-[var(--background)]">
-              <h3 className="font-semibold flex items-center gap-2">
+              <h2 className="font-semibold flex items-center gap-2">
                 <span className="w-7 h-7 rounded-full bg-[var(--accent)]/10 text-[var(--accent)] flex items-center justify-center text-sm font-bold">
                   {i + 1}
                 </span>
                 {mod.title}
-              </h3>
+              </h2>
             </div>
 
             <ul className="divide-y divide-[var(--border-light)]">
@@ -196,7 +196,9 @@ export default async function CourseOverviewPage({
                       {isCompleted ? (
                         <CheckCircle
                           size={18}
-                          className="text-green-500 shrink-0"
+                          role="img"
+                          aria-label="נצפה"
+                          className="text-green-700 shrink-0"
                         />
                       ) : (
                         <span className="text-[var(--text-muted)] shrink-0">

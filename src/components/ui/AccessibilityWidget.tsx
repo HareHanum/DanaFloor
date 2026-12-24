@@ -74,6 +74,10 @@ export default function AccessibilityWidget() {
     applySettings(defaultState);
   }, []);
 
+  // Lesson pages have a fixed bar at the bottom. The button sits above it, or
+  // it would cover the link to the next lesson on a phone.
+  const raised = /^\/courses\/[^/]+\/lessons\//.test(pathname);
+
   // A new page brings its own background video. It starts by itself, so the
   // "play" listener stops it even when it was not ready yet.
   useEffect(() => {
@@ -106,7 +110,7 @@ export default function AccessibilityWidget() {
       {/* Toggle Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-6 left-6 z-[9999] w-14 h-14 bg-[var(--accent)] hover:bg-[var(--accent-dark)] text-white rounded-full shadow-lg flex items-center justify-center transition-all duration-200 hover:scale-110"
+        className={`fixed ${raised ? "bottom-20" : "bottom-6"} left-6 z-[9999] w-14 h-14 bg-[var(--accent)] hover:bg-[var(--accent-dark)] text-white rounded-full shadow-lg flex items-center justify-center transition-all duration-200 hover:scale-110`}
         aria-label="הגדרות נגישות"
         aria-expanded={isOpen}
       >
@@ -140,7 +144,7 @@ export default function AccessibilityWidget() {
 
           {/* Widget Panel */}
           <div
-            className="fixed bottom-24 left-6 z-[9999] w-80 bg-white rounded-2xl shadow-2xl border border-[var(--border-light)] overflow-hidden"
+            className={`fixed ${raised ? "bottom-36" : "bottom-24"} left-6 z-[9999] w-80 bg-white rounded-2xl shadow-2xl border border-[var(--border-light)] overflow-hidden`}
             role="dialog"
             aria-label="תפריט נגישות"
             aria-modal="true"

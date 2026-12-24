@@ -24,7 +24,7 @@ export default async function PlatformLayout({
     return (
       <div className="min-h-screen bg-[var(--background)]">
         <GuestLessonHeader />
-        <main className="pt-20">{children}</main>
+        <main id="main-content" className="pt-20">{children}</main>
       </div>
     );
   }
@@ -42,7 +42,7 @@ export default async function PlatformLayout({
         userEmail={user.email || ""}
         isAdmin={profile?.role === "admin"}
       />
-      <main className="pt-20">{children}</main>
+      <main id="main-content" className="pt-20">{children}</main>
     </div>
   );
 }

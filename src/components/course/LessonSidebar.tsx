@@ -1,8 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import {
   ChevronDown,
   CheckCircle,
@@ -41,7 +40,22 @@ export default function LessonSidebar({
   const [loaded, setLoaded] = useState(false);
   const [progressMap, setProgressMap] = useState(initialProgressMap);
   const supabase = createClient();
-  const router = useRouter();
+  const openButton = useRef<HTMLButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+
+  // The lesson list on a phone is a dialog: focus moves into it, Escape closes
+  // it, and focus goes back to the button that opened it.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const opener = openButton.current;
+    closeButton.current?.focus();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMobileOpen(false);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      opener?.focus();
+    };
+  }, [mobileOpen]);
 
   // Lazy-load lessons for all modules
   if (!loaded && modules.length > 0) {
@@ -152,11 +166,12 @@ export default function LessonSidebar({
         )}
       </div>
 
-      <nav className="py-2">
+      <nav aria-label="שיעורי הקורס" className="py-2">
         {modules.map((mod, i) => (
           <div key={mod.id}>
             <button
               onClick={() => toggleModule(mod.id)}
+              aria-expanded={expandedModules.has(mod.id)}
               className="w-full flex items-start gap-2 px-4 py-3 text-right hover:bg-[var(--background)] transition-colors border-t border-[var(--border-light)] first:border-t-0"
             >
               <span className="flex-1 min-w-0">
@@ -205,6 +220,7 @@ export default function LessonSidebar({
                         <Link
                           href={`/courses/${courseSlug}/lessons/${lesson.id}`}
                           onClick={() => setMobileOpen(false)}
+                          aria-current={isCurrent ? "page" : undefined}
                           className="flex-1 min-w-0 break-words"
                         >
                           {lesson.title}
@@ -214,7 +230,9 @@ export default function LessonSidebar({
                           onClick={(e) =>
                             toggleLessonProgress(lesson.id, e)
                           }
-                          className="shrink-0 p-0.5 hover:scale-110 transition-transform"
+                          className="shrink-0 p-1.5 -m-1 hover:scale-110 transition-transform"
+                          aria-label={`נצפה: ${lesson.title}`}
+                          aria-pressed={isCompleted}
                           title={
                             isCompleted ? "סמן כלא נצפה" : "סמן כנצפה"
                           }
@@ -252,8 +270,11 @@ export default function LessonSidebar({
 
       {/* Mobile toggle */}
       <button
+        ref={openButton}
         onClick={() => setMobileOpen(true)}
-        className="lg:hidden fixed bottom-4 right-4 z-40 w-12 h-12 bg-[var(--accent)] text-white rounded-full shadow-lg flex items-center justify-center"
+        aria-label="רשימת השיעורים"
+        aria-expanded={mobileOpen}
+        className="lg:hidden fixed bottom-20 right-4 z-40 w-12 h-12 bg-[var(--accent)] text-white rounded-full shadow-lg flex items-center justify-center"
       >
         <Menu size={20} />
       </button>
@@ -265,10 +286,17 @@ export default function LessonSidebar({
             className="lg:hidden fixed inset-0 bg-black/50 z-40"
             onClick={() => setMobileOpen(false)}
           />
-          <div className="lg:hidden fixed inset-y-0 right-0 z-50 w-80">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="רשימת השיעורים"
+            className="lg:hidden fixed inset-y-0 right-0 z-50 w-80"
+          >
             <button
+              ref={closeButton}
               onClick={() => setMobileOpen(false)}
-              className="absolute top-4 left-4 p-1 text-[var(--text-muted)]"
+              aria-label="סגירת רשימת השיעורים"
+              className="absolute top-4 left-4 p-1 text-[var(--text-secondary)]"
             >
               <X size={20} />
             </button>
