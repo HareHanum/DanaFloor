@@ -114,7 +114,7 @@ export default function LessonComments({ lessonId }: LessonCommentsProps) {
 
   return (
     <div className="mt-8 border-t border-[var(--border-light)] pt-8">
-      <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
+      <h2 className="text-lg font-bold mb-4 flex items-center gap-2">
         <MessageSquare size={20} />
         תגובות
         {comments.length > 0 && (
@@ -122,7 +122,7 @@ export default function LessonComments({ lessonId }: LessonCommentsProps) {
             ({comments.length})
           </span>
         )}
-      </h3>
+      </h2>
 
       {/* Comment form */}
       {user && (
@@ -136,6 +136,7 @@ export default function LessonComments({ lessonId }: LessonCommentsProps) {
                 value={newComment}
                 onChange={(e) => setNewComment(e.target.value)}
                 placeholder="כתוב תגובה..."
+                aria-label="תגובה חדשה"
                 rows={2}
                 className="w-full px-4 py-3 border border-[var(--border-light)] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)] resize-none"
               />
@@ -161,6 +162,8 @@ export default function LessonComments({ lessonId }: LessonCommentsProps) {
         <div className="text-center py-8">
           <Loader2
             size={24}
+            role="img"
+            aria-label="התגובות נטענות"
             className="animate-spin text-[var(--text-muted)] mx-auto"
           />
         </div>
@@ -192,7 +195,8 @@ export default function LessonComments({ lessonId }: LessonCommentsProps) {
                     profile?.role === "admin") && (
                     <button
                       onClick={() => handleDelete(comment.id)}
-                      className="mt-1 text-xs text-red-400 hover:text-red-600 transition-colors"
+                      aria-label={`מחק את התגובה: ${comment.content.slice(0, 40)}`}
+                      className="mt-1 text-xs text-red-700 hover:text-red-900 transition-colors"
                     >
                       <Trash2 size={12} className="inline ml-1" />
                       מחק

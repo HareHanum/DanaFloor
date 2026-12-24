@@ -49,8 +49,9 @@ export default function ProfilePage() {
       <div className="max-w-lg bg-white rounded-xl border border-[var(--border-light)] p-6">
         <form onSubmit={handleSave} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium mb-1">אימייל</label>
+            <label htmlFor="email" className="block text-sm font-medium mb-1">אימייל</label>
             <input
+              id="email"
               type="email"
               value={user?.email ?? ""}
               disabled
@@ -60,8 +61,10 @@ export default function ProfilePage() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-1">שם מלא</label>
+            <label htmlFor="fullName" className="block text-sm font-medium mb-1">שם מלא</label>
             <input
+              id="fullName"
+              autoComplete="name"
               type="text"
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
@@ -70,8 +73,10 @@ export default function ProfilePage() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-1">טלפון</label>
+            <label htmlFor="phone" className="block text-sm font-medium mb-1">טלפון</label>
             <input
+              id="phone"
+              autoComplete="tel"
               type="tel"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
@@ -87,7 +92,7 @@ export default function ProfilePage() {
             className="btn btn-accent py-2.5 px-6 text-sm disabled:opacity-50"
           >
             {loading ? (
-              <Loader2 size={16} className="animate-spin" />
+              <Loader2 size={16} aria-label="שומר" className="animate-spin" />
             ) : saved ? (
               <span className="flex items-center gap-1">
                 <CheckCircle size={16} />
@@ -100,6 +105,9 @@ export default function ProfilePage() {
               </span>
             )}
           </button>
+          <span role="status" className="sr-only">
+            {saved ? "השינויים נשמרו" : ""}
+          </span>
         </form>
       </div>
     </div>

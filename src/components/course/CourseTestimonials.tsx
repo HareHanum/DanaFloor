@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import "./playerHebrew";
 import MuxPlayer from "@mux/mux-player-react";
 import { Play, Quote, User, X } from "lucide-react";
 import type { CourseTestimonial } from "@/types/database";
@@ -17,8 +18,13 @@ export default function CourseTestimonials({
 }) {
   const [playing, setPlaying] = useState<CourseTestimonial | null>(null);
 
+  const closeButton = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
     if (!playing) return;
+    // Focus moves into the popup, and back to the card when it closes.
+    const opener = document.activeElement as HTMLElement | null;
+    closeButton.current?.focus();
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setPlaying(null);
     document.addEventListener("keydown", onKey);
     const prevOverflow = document.body.style.overflow;
@@ -26,6 +32,7 @@ export default function CourseTestimonials({
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = prevOverflow;
+      opener?.focus();
     };
   }, [playing]);
 
@@ -79,7 +86,6 @@ export default function CourseTestimonials({
               type="button"
               onClick={() => setPlaying(t)}
               className={`${cardClass} hover:shadow-md cursor-pointer group`}
-              aria-label={`צפייה בעדות של ${t.author_name}`}
             >
               {body}
             </button>
@@ -104,6 +110,7 @@ export default function CourseTestimonials({
             onClick={(e) => e.stopPropagation()}
           >
             <button
+              ref={closeButton}
               type="button"
               onClick={() => setPlaying(null)}
               className="absolute -top-11 left-0 p-2 text-white/80 hover:text-white"
@@ -114,6 +121,7 @@ export default function CourseTestimonials({
             <div className="rounded-xl overflow-hidden bg-black">
               <MuxPlayer
                 playbackId={playing.mux_playback_id}
+                title={`עדות של ${playing.author_name}`}
                 autoPlay
                 accentColor="#f69a62"
                 metadata={{ video_title: `עדות — ${playing.author_name}` }}

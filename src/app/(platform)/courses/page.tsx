@@ -161,9 +161,9 @@ export default async function MyCoursesPage() {
                 </div>
 
                 <div className="p-5">
-                  <h3 className="font-bold text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors mb-2">
+                  <h2 className="font-bold text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors mb-2">
                     {course.title}
-                  </h3>
+                  </h2>
 
                   {/* Progress bar */}
                   <div className="mb-3">
@@ -175,6 +175,7 @@ export default async function MyCoursesPage() {
                       </span>
                     </div>
                     <div className="w-full bg-gray-200 rounded-full h-2">
+                      {/* The same numbers are written above, so the bar is only a picture. */}
                       <div
                         className="bg-[var(--accent)] h-2 rounded-full transition-all"
                         style={{ width: `${percentage}%` }}

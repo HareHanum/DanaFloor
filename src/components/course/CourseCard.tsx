@@ -36,9 +36,9 @@ export default function CourseCard({ course, lessonCount }: CourseCardProps) {
 
       {/* Content */}
       <div className="p-5">
-        <h3 className="text-lg font-bold text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors mb-2 line-clamp-2">
+        <h2 className="text-lg font-bold text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors mb-2 line-clamp-2">
           {course.title}
-        </h3>
+        </h2>
 
         {course.short_description && (
           <p className="text-sm text-[var(--text-secondary)] mb-4 line-clamp-2">
